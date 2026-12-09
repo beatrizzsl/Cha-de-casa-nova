@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Casa Nova | Beatriz & Lucas</title>
+
+  <!-- Tailwind CSS e biblioteca para geração de QR Code Pix -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Fontes Google: Fraunces (serifada aconchegante) e Inter (moderna e legível) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Paleta Verde-Oliva configurada no Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fundo: '#F6F7F2',
+            fundoSecundario: '#ECEFE5',
+            oliva: '#556B2F',
+            olivaHover: '#435524',
+            olivaClaro: '#E7ECDD',
+            olivaEscuro: '#2F3D19',
+            douradoSuave: '#9A8455',
+            textoPrincipal: '#282E22',
+            textoSecundario: '#5A6351',
+            bordaSuave: '#D8DEC9'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F6F7F2;
+      color: #282E22;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(85, 107, 47, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(154, 132, 85, 0.14) 0%, transparent 45%),
+        #F6F7F2;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-oliva selection:text-white overflow-x-hidden">
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-40 bg-fundo/90 backdrop-blur-md border-b border-bordaSuave">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#inicio" onclick="alternarSubpagina('convite')" class="font-serif text-xl sm:text-2xl font-semibold text-oliva tracking-tight">
+        Beatriz & Lucas
+      </a>
+
+      <!-- Navegação da página principal -->
+      <nav id="nav-principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-textoPrincipal">
+        <a href="#historia" class="hover:text-oliva transition-colors">Nosso Cantinho</a>
+        <a href="#presentes" class="hover:text-oliva transition-colors">Presentes & Pix</a>
+        <a href="#rsvp" class="hover:text-oliva transition-colors">Confirmar Presença</a>
+        <a href="#info" class="hover:text-oliva transition-colors">Informações</a>
+      </nav>
+
+      <!-- Botões de acesso à subpágina dos anfitriões -->
+      <div class="flex items-center gap-2">
+        <button id="btn-ver-presencas" type="button" onclick="abrirSubpaginaAnfitrioes()"
+          class="bg-olivaClaro hover:bg-oliva hover:text-white text-olivaEscuro text-xs font-semibold px-3.5 py-2 rounded-full border border-bordaSuave transition-colors">
+          📋 Painel Anfitriões
+        </button>
+        <button id="btn-voltar-convite" type="button" onclick="alternarSubpagina('convite')"
+          class="hidden bg-oliva hover:bg-olivaHover text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm transition-colors">
+          ← Voltar ao Convite
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PÁGINA PRINCIPAL: CONVITE DO CHÁ DE CASA NOVA                         -->
+  <!-- ===================================================================== -->
+  <main id="visao-convite">
+
+    <!-- 1. Capa / Hero -->
+    <section id="inicio" class="hero-bg min-h-[78vh] flex items-center justify-center text-center px-5 sm:px-8 py-20 sm:py-24 border-b border-bordaSuave">
+      <div class="max-w-2xl mx-auto">
+        <span class="inline-block bg-olivaClaro text-olivaEscuro text-xs sm:text-sm font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-7 border border-bordaSuave">
+          Chá de Casa Nova • Beatriz & Lucas
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.15] text-textoPrincipal mb-6">
+          Nosso novo lar <span class="italic font-normal text-oliva block sm:inline">está ganhando vida</span>
+        </h1>
+
+        <div class="flex flex-col items-center justify-center gap-2 mb-9 text-sm sm:text-base text-textoSecundario">
+          <p class="flex items-center justify-center gap-2 text-textoPrincipal font-semibold">
+            <span class="text-oliva" aria-hidden="true">📅</span>
+            <span>12 de dezembro de 2026, às 12h</span>
+          </p>
+          <p class="flex items-center justify-center gap-2 text-center leading-snug">
+            <span class="text-oliva shrink-0" aria-hidden="true">📍</span>
+            <span>Quadra 9, casa 14, conj. B, Setor Central - Gama</span>
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#presentes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-oliva hover:bg-olivaHover text-white font-semibold px-8 py-3.5 rounded-full shadow-md shadow-oliva/25 transition-all hover:-translate-y-0.5">
+            🎁 Lista de Presentes & Pix
+          </a>
+          <a href="#rsvp" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-olivaClaro text-textoPrincipal font-semibold px-8 py-3.5 rounded-full border border-bordaSuave hover:border-oliva transition-all">
+            ✉️ Confirmar Presença
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Nossa História / Recadinho -->
+    <section id="historia" class="max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-10 sm:pt-24 sm:pb-14">
+      <div class="bg-white border border-bordaSuave rounded-3xl p-8 sm:p-14 shadow-sm text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-olivaClaro text-2xl mb-5">🌿</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-textoPrincipal mb-5">
+          Um novo capítulo começa aqui
+        </h2>
+        <p class="text-textoSecundario text-base sm:text-lg leading-relaxed mb-5 max-w-2xl mx-auto">
+          Depois de muitos planos, caixas empilhadas e sonhos compartilhados, finalmente estamos montando o nosso cantinho do zero. Cada detalhe desta casa foi pensado para ser um espaço de paz, boas conversas, almoços demorados e portas sempre abertas.
+        </p>
+        <p class="text-textoSecundario text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          Mais do que preencher prateleiras, queremos preencher nossa casa com a energia e o carinho dos amigos e familiares que fazem parte da nossa história. Sua presença no dia 12 de dezembro de 2026 é o nosso maior presente!
+        </p>
+        <p class="font-serif italic text-xl text-oliva mt-8">
+          Com carinho, Beatriz & Lucas
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Lista de Presentes (Site Externo Lejour + Contribuições via Pix) -->
+    <section id="presentes" class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-textoPrincipal mb-3">
+          Presentes & Contribuições
+        </h2>
+        <p class="text-textoSecundario text-sm sm:text-base leading-relaxed">
+          Você pode presentear pelo nosso site oficial (com opção de cartão de crédito) ou escolher uma das cotas divertidas via Pix com valor opcional e alterável.
+        </p>
+      </div>
+
+      <!-- Cards Principais: Lista Oficial + Pix Livre -->
+      <div class="space-y-6 mb-14">
+        <!-- Card Site Externo (Lejour - Crédito ou Compra) -->
+        <div class="bg-white border border-bordaSuave rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-olivaEscuro bg-olivaClaro px-3 py-1 rounded-full">
+              Crédito ou Compra Online
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-textoPrincipal">
+              🛍️ Lista de Presentes Oficial
+            </h3>
+            <p class="text-sm text-textoSecundario max-w-xl leading-relaxed">
+              Acesse nossa lista completa na Lejour para presentear com cartão de crédito ou escolher itens para a nossa casa nova.
+            </p>
+          </div>
+          <a id="btn-lista-externa" href="https://site.lejour.com.br/lista-de-presentes/contribuicoes/beatriz-e-lucas2612"
+             target="_blank" rel="noopener"
+             class="w-full md:w-auto text-center bg-oliva hover:bg-olivaHover text-white font-semibold text-sm px-7 py-3.5 rounded-xl shadow-sm transition-all shrink-0">
+            Acessar Lista Oficial ↗
+          </a>
+        </div>
+
+        <!-- Bloco Enquadrado de Contribuição Livre via Pix -->
+        <div class="bg-gradient-to-br from-olivaClaro via-fundoSecundario to-white border border-bordaSuave rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-2">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-olivaEscuro bg-white/80 px-3 py-1 rounded-full border border-bordaSuave">
+                Pix Direto • Valor Livre
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-olivaEscuro">
+                💚 Contribuição via Pix
+              </h3>
+              <p class="text-sm text-textoSecundario leading-relaxed">
+                Prefere enviar um Pix direto para a nossa caixinha da casa nova? Copie a chave CPF ao lado ou gere o QR Code com o valor que desejar.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-bordaSuave flex flex-col gap-3 shadow-sm">
+              <div class="flex items-center justify-between gap-3 bg-fundo px-4 py-3 rounded-xl border border-bordaSuave">
+                <div class="min-w-0">
+                  <span class="block text-[10px] uppercase tracking-wider text-textoSecundario font-semibold mb-0.5">Chave Pix (CPF)</span>
+                  <code id="chave-pix" class="text-sm font-bold text-textoPrincipal select-all">055.582.001-70</code>
+                </div>
+                <button type="button" onclick="copiarPix()" class="bg-oliva hover:bg-olivaHover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shrink-0">
+                  Copiar
+                </button>
+              </div>
+              <button type="button" onclick="abrirModalContribuicao(null)" class="w-full bg-olivaClaro hover:bg-oliva hover:text-white text-olivaEscuro text-xs font-semibold py-2.5 rounded-xl border border-bordaSuave transition-colors">
+                Gerar QR Code / Digitar Valor
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtítulo das Cotas Divertidas -->
+      <div class="text-center sm:text-left mb-7">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-textoPrincipal">
+          Opções divertidas de contribuição
+        </h3>
+        <p class="text-xs sm:text-sm text-textoSecundario mt-1.5">
+          Os valores sugeridos são totalmente opcionais — ao clicar, você pode alterar para qualquer quantia.
+        </p>
+      </div>
+
+      <!-- Grid das 6 Cotas Pix -->
+      <div id="grid-presentes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. Confirmação de Presença (RSVP) -->
+    <section id="rsvp" class="max-w-4xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="bg-fundoSecundario border border-bordaSuave rounded-3xl p-7 sm:p-12 shadow-sm">
+        <div class="text-center max-w-lg mx-auto mb-9">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-textoPrincipal mb-3">
+            Confirme sua Presença
+          </h2>
+          <p class="text-textoSecundario text-sm sm:text-base leading-relaxed">
+            Nosso almoço de casa nova será no dia <strong class="text-textoPrincipal">12 de dezembro de 2026 às 12h</strong>. Confirme sua presença para prepararmos tudo com carinho!
+          </p>
+        </div>
+
+        <form id="form-rsvp" class="max-w-xl mx-auto space-y-5">
+          <div>
+            <label for="nome-convidado" class="block text-sm font-semibold text-textoPrincipal mb-1.5">
+              Nome completo *
+            </label>
+            <input type="text" id="nome-convidado" required placeholder="Ex: Mariana Oliveira"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="acompanhantes" class="block text-sm font-semibold text-textoPrincipal mb-1.5">
+                Quantidade de acompanhantes
+              </label>
+              <select id="acompanhantes"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm">
+                <option value="0">Vou sozinho(a)</option>
+                <option value="1">+ 1 acompanhante</option>
+                <option value="2">+ 2 acompanhantes</option>
+                <option value="3">+ 3 acompanhantes</option>
+                <option value="4">+ 4 acompanhantes</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="restricoes" class="block text-sm font-semibold text-textoPrincipal mb-1.5">
+                Restrições alimentares
+              </label>
+              <input type="text" id="restricoes" placeholder="Ex: Vegetariano, sem lactose, nenhuma..."
+                class="w-full px-4 py-3 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="recado-convidado" class="block text-sm font-semibold text-textoPrincipal mb-1.5">
+              Deixe um recadinho para nós
+            </label>
+            <textarea id="recado-convidado" rows="3" placeholder="Escreva uma mensagem carinhosa para o nosso novo lar..."
+              class="w-full px-4 py-3 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm"></textarea>
+          </div>
+
+          <button type="submit" id="btn-submit-rsvp"
+            class="w-full bg-oliva hover:bg-olivaHover text-white font-semibold py-3.5 rounded-xl shadow-md shadow-oliva/20 transition-all">
+            Confirmar Presença
+          </button>
+        </form>
+
+        <!-- Mural de Recados -->
+        <div class="max-w-xl mx-auto mt-12 pt-9 border-t border-bordaSuave">
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-center text-textoPrincipal mb-5">
+            Mural de Recadinhos 💌
+          </h3>
+          <div id="lista-recados" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Informações Úteis -->
+    <section id="info" class="max-w-4xl mx-auto px-5 sm:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-textoPrincipal mb-3">
+          Informações Úteis
+        </h2>
+        <p class="text-textoSecundario text-sm sm:text-base">
+          Detalhes importantes para você chegar tranquilo(a) e aproveitar o dia conosco.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Local -->
+        <div class="bg-white border border-bordaSuave rounded-3xl p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-olivaClaro text-xl mb-4">📍</div>
+            <h3 class="font-serif text-xl font-semibold text-textoPrincipal mb-2">Local e Endereço</h3>
+            <p class="text-sm text-textoSecundario mb-5 leading-relaxed">
+              Quadra 9, casa 14, conj. B<br />
+              Setor Central - Gama, Brasília - DF
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Quadra+9+Conjunto+B+Setor+Central+Gama+DF"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center text-sm font-semibold text-oliva hover:underline">
+            Abrir no Google Maps →
+          </a>
+        </div>
+
+        <!-- Traje e Horário -->
+        <div class="bg-white border border-bordaSuave rounded-3xl p-7 shadow-sm">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-olivaClaro text-xl mb-4">☀️</div>
+          <h3 class="font-serif text-xl font-semibold text-textoPrincipal mb-2">Traje & Observações</h3>
+          <p class="text-sm text-textoSecundario leading-relaxed">
+            <strong>Traje leve e casual!</strong> Como começamos às 12h, teremos almoço, petiscos e bebidas geladas. Venha com roupa fresca e confortável para passar a tarde conosco.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPÁGINA: PAINEL DOS ANFITRIÕES (PRESENÇAS, PIX & RECADOS)           -->
+  <!-- ===================================================================== -->
+  <section id="subpagina-presencas" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block bg-olivaClaro text-olivaEscuro text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-2 border border-bordaSuave">
+          Área Restrita • 12 de dezembro de 2026
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-textoPrincipal">
+          Acompanhamento do Evento
+        </h1>
+        <p class="text-sm text-textoSecundario mt-1">
+          Acompanhe em um só lugar os convidados confirmados, contribuições Pix e recados no mural.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button id="btn-exportar-csv" type="button" onclick="exportarPresencasCSV()"
+          class="bg-white hover:bg-olivaClaro text-olivaEscuro border border-bordaSuave text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors">
+          📥 Baixar Planilha (.CSV)
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner informativo caso esteja offline / sem Firebase -->
+    <div id="aviso-sync-admin" class="bg-[#FFF8E6] border border-[#E8D5A3] text-[#6B5200] rounded-2xl p-4 mb-6 text-xs leading-relaxed">
+      <strong>Nota sobre sincronização:</strong> Conectando ao banco online... Enquanto estiver sem conexão, os dados são exibidos a partir do navegador local.
+    </div>
+
+    <!-- Abas do Painel -->
+    <div class="flex flex-wrap items-center gap-2 mb-6 border-b border-bordaSuave pb-3">
+      <button id="tab-btn-presencas" type="button" onclick="alternarAbaAdmin('presencas')"
+        class="bg-oliva text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors">
+        👥 Convidados Confirmados
+      </button>
+      <button id="tab-btn-pix" type="button" onclick="alternarAbaAdmin('pix')"
+        class="bg-white text-textoSecundario hover:text-oliva border border-bordaSuave text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors">
+        💸 Contribuições Pix
+      </button>
+      <button id="tab-btn-recados" type="button" onclick="alternarAbaAdmin('recados')"
+        class="bg-white text-textoSecundario hover:text-oliva border border-bordaSuave text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors">
+        💌 Recados no Mural
+      </button>
+    </div>
+
+    <!-- ABA 1: PRESENÇAS -->
+    <div id="conteudo-aba-presencas">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Total de Pessoas</span>
+          <div id="resumo-total-pessoas" class="font-serif text-3xl font-semibold text-oliva mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Titulares + acompanhantes</p>
+        </div>
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Confirmações</span>
+          <div id="resumo-total-confirmacoes" class="font-serif text-3xl font-semibold text-textoPrincipal mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Formulários enviados</p>
+        </div>
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Com Restrições</span>
+          <div id="resumo-total-restricoes" class="font-serif text-3xl font-semibold text-douradoSuave mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Observações alimentares</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-bordaSuave rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <input type="text" id="filtro-presenca-nome" oninput="renderizarTabelaPresencas()"
+            placeholder="Buscar por nome do convidado ou restrição..."
+            class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl bg-fundo border border-bordaSuave text-sm focus:outline-none focus:border-oliva" />
+          <a href="#rsvp" onclick="alternarSubpagina('convite')"
+            class="text-center bg-oliva hover:bg-olivaHover text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+            + Confirmar Novo Convidado
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-bordaSuave text-[11px] uppercase tracking-wider text-textoSecundario">
+                <th class="py-3 px-3">Convidado</th>
+                <th class="py-3 px-3">Acompanhantes</th>
+                <th class="py-3 px-3">Total</th>
+                <th class="py-3 px-3">Restrições Alimentares</th>
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-3 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-presencas" class="divide-y divide-bordaSuave text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 2: CONTRIBUIÇÕES PIX -->
+    <div id="conteudo-aba-pix" class="hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Total Informado</span>
+          <div id="resumo-pix-valor" class="font-serif text-3xl font-semibold text-oliva mt-1">R$ 0,00</div>
+          <p class="text-xs text-textoSecundario mt-1">Soma dos valores registrados</p>
+        </div>
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Registros de Pix</span>
+          <div id="resumo-pix-qtd" class="font-serif text-3xl font-semibold text-textoPrincipal mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Contribuições avisadas no site</p>
+        </div>
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Valores Livres</span>
+          <div id="resumo-pix-livres" class="font-serif text-3xl font-semibold text-douradoSuave mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Sem valor pré-preenchido</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-bordaSuave rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <input type="text" id="filtro-pix-nome" oninput="renderizarTabelaPix()"
+            placeholder="Buscar por nome ou cota escolhida..."
+            class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl bg-fundo border border-bordaSuave text-sm focus:outline-none focus:border-oliva" />
+          <span class="text-xs text-textoSecundario">
+            Confira sempre a entrada no extrato do CPF <strong>055.582.001-70</strong>.
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-bordaSuave text-[11px] uppercase tracking-wider text-textoSecundario">
+                <th class="py-3 px-3">Quem enviou</th>
+                <th class="py-3 px-3">Cota / Presente</th>
+                <th class="py-3 px-3">Valor Informado</th>
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-3 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-pix" class="divide-y divide-bordaSuave text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 3: RECADOS NO MURAL -->
+    <div id="conteudo-aba-recados" class="hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm">
+          <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Recados Publicados</span>
+          <div id="resumo-recados-qtd" class="font-serif text-3xl font-semibold text-oliva mt-1">0</div>
+          <p class="text-xs text-textoSecundario mt-1">Visíveis no mural da página principal</p>
+        </div>
+        <div class="bg-white border border-bordaSuave rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-textoSecundario">Limpeza Rápida (Testes)</span>
+            <p class="text-xs text-textoSecundario mt-1 mb-3">Remove todos os recados de teste do mural de uma só vez.</p>
+          </div>
+          <button id="btn-limpar-todos-recados" type="button" onclick="confirmarLimparTodosRecados()"
+            class="self-start bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-semibold px-4 py-2 rounded-xl transition-colors">
+            🗑️ Limpar Todos os Recados
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-bordaSuave rounded-2xl p-4 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <input type="text" id="filtro-recados-texto" oninput="renderizarTabelaRecados()"
+            placeholder="Buscar por autor ou texto do recado..."
+            class="w-full sm:max-w-sm px-4 py-2.5 rounded-xl bg-fundo border border-bordaSuave text-sm focus:outline-none focus:border-oliva" />
+          <span class="text-xs text-textoSecundario">
+            Clique em <strong>Remover</strong> para apagar um recado específico.
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-bordaSuave text-[11px] uppercase tracking-wider text-textoSecundario">
+                <th class="py-3 px-3">Autor</th>
+                <th class="py-3 px-3">Recado</th>
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-3 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-recados" class="divide-y divide-bordaSuave text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-bordaSuave py-8 px-4 text-center text-xs sm:text-sm text-textoSecundario">
+    Chá de Casa Nova de <strong class="text-textoPrincipal">Beatriz & Lucas</strong> • 12 de dezembro de 2026 • Setor Central, Gama - DF
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS CUSTOMIZADOS (SEM ALERT / CONFIRM / PROMPT NATIVOS)            -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Senha Anfitriões -->
+  <div id="modal-senha-admin" class="fixed inset-0 z-50 hidden items-center justify-center bg-textoPrincipal/60 backdrop-blur-sm p-4">
+    <div class="bg-fundo border border-bordaSuave rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 class="font-serif text-xl font-semibold text-textoPrincipal mb-1">Área dos Anfitriões</h3>
+      <p class="text-xs text-textoSecundario mb-4">Digite a senha de acesso para acompanhar presenças, Pix e recados:</p>
+      <input type="password" id="input-senha-admin" onkeydown="if(event.key==='Enter') verificarSenhaAdmin()" placeholder="Senha"
+        class="w-full px-4 py-2.5 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm mb-4" />
+      <div class="flex gap-2">
+        <button type="button" onclick="fecharModal('modal-senha-admin')" class="flex-1 bg-white border border-bordaSuave text-textoPrincipal text-xs font-semibold py-2.5 rounded-xl">Cancelar</button>
+        <button type="button" onclick="verificarSenhaAdmin()" class="flex-1 bg-oliva hover:bg-olivaHover text-white text-xs font-semibold py-2.5 rounded-xl">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Contribuição Pix com QR Code Dinâmico e Valor Opcional -->
+  <div id="modal-reserva" class="fixed inset-0 z-50 hidden items-center justify-center bg-textoPrincipal/60 backdrop-blur-sm p-4">
+    <div class="bg-fundo border border-bordaSuave rounded-2xl max-w-md w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <h3 id="modal-titulo" class="font-serif text-xl font-semibold text-textoPrincipal mb-1">
+        Contribuir via Pix
+      </h3>
+      <p id="modal-subtitulo" class="text-sm text-textoSecundario mb-4">
+        Você pode manter a sugestão ou alterar para qualquer valor antes de escanear ou copiar:
+      </p>
+      <div class="space-y-3 mb-4">
+        <div>
+          <label for="input-valor-pix" class="block text-xs font-semibold text-textoPrincipal mb-1">
+            Valor da contribuição (R$ - opcional)
+          </label>
+          <input type="number" step="0.01" min="0" id="input-valor-pix" oninput="atualizarQrModal()" placeholder="Valor livre (ex: 50,00)"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm" />
+        </div>
+
+        <div id="box-qr-pix" class="flex justify-center bg-white rounded-xl p-3 border border-bordaSuave min-h-[175px] items-center"></div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="copiarCodigoPixModal()"
+            class="flex-1 bg-oliva hover:bg-olivaHover text-white text-xs font-semibold py-2.5 rounded-xl transition-colors">
+            Copiar Pix Copia e Cola
+          </button>
+          <button type="button" onclick="copiarPix()"
+            class="flex-1 bg-white hover:bg-olivaClaro text-textoPrincipal border border-bordaSuave text-xs font-semibold py-2.5 rounded-xl transition-colors">
+            Copiar Chave CPF
+          </button>
+        </div>
+
+        <div>
+          <label for="input-nome-reserva" class="block text-xs font-semibold text-textoPrincipal mb-1">
+            Seu nome (para agradecermos 🌿)
+          </label>
+          <input type="text" id="input-nome-reserva" placeholder="Ex: Tia Ana"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-bordaSuave focus:outline-none focus:border-oliva text-sm" />
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="fecharModal('modal-reserva')"
+          class="flex-1 bg-white hover:bg-fundoSecundario text-textoPrincipal font-semibold py-2.5 rounded-xl border border-bordaSuave text-sm transition-colors">
+          Fechar
+        </button>
+        <button type="button" id="modal-btn-confirmar"
+          class="flex-1 bg-oliva hover:bg-olivaHover text-white font-semibold py-2.5 rounded-xl text-sm transition-colors">
+          Já enviei o Pix ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-olivaEscuro text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg max-w-xs">
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÕES DO EVENTO
+    // =========================================================================
+    const SENHA_ADMIN = "121226";
+
+    const EVENTO = {
+      casal: "Beatriz e Lucas",
+      data: "12 de dezembro de 2026, às 12h",
+      endereco: "Quadra 9, casa 14, conj. B, Setor Central - Gama",
+      chavePix: "055.582.001-70",
+      nomeRecebedorPix: "Beatriz",
+      cidadeRecebedorPix: "Brasilia",
+      firebase: {
+        apiKey: "AIzaSyB92SaGq_GFGOqCXsf0Mtu_m2Yb52ZXKNM",
+        authDomain: "cha-beatriz-e-lucas.firebaseapp.com",
+        projectId: "cha-beatriz-e-lucas",
+        storageBucket: "cha-beatriz-e-lucas.firebasestorage.app",
+        messagingSenderId: "375263127342",
+        appId: "1:375263127342:web:c6bf8742c31c779c76bcbf",
+        measurementId: "G-ZHNRTMQJSZ"
+      }
+    };
+
+    const OPCOES_PIX = [
+      {
+        id: 1,
+        nome: "Capacete contra rolo de macarrão (para quem aprontar)",
+        descricao: "Item essencial de segurança doméstica para evitar discussões na cozinha.",
+        valorSugerido: 50
+      },
+      {
+        id: 2,
+        nome: "Rolo de macarrão para atacar",
+        descricao: "Para manter a ordem na casa caso o capacete acima não seja suficiente.",
+        valorSugerido: 45
+      },
+      {
+        id: 3,
+        nome: "Cobertor para quem está sempre com a razão",
+        descricao: "Quentinho e macio, já sabemos exatamente quem vai usar mais.",
+        valorSugerido: 70
+      },
+      {
+        id: 4,
+        nome: "Cota para o boleto que ninguém sabia que existia",
+        descricao: "Aquela surpresa mensal que aparece sem avisar na caixa de entrada.",
+        valorSugerido: 80
+      },
+      {
+        id: 5,
+        nome: "Ajuda emergencial pro miojo / Painel de controle para desinstalar o app de delivery",
+        descricao: "Patrocínio oficial para os dias em que ninguém quiser lavar louça.",
+        valorSugerido: 40
+      },
+      {
+        id: 6,
+        nome: "Só pra não dizer que não dei nada (ótimo para valores bem simbólicos)",
+        descricao: "Qualquer valor simbólico já garante a sua presença VIP no almoço!",
+        valorSugerido: 20
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO E UTILITÁRIOS
+    // =========================================================================
+    function lerStorage(chave, padrao) {
+      try {
+        const salvo = localStorage.getItem(chave);
+        return salvo ? JSON.parse(salvo) : padrao;
+      } catch (e) {
+        return padrao;
+      }
+    }
+
+    function escaparTexto(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+    }
+
+    let contribuicoes = lerStorage("beatriz_lucas_contribuicoes", []);
+    let confirmacoes = lerStorage("beatriz_lucas_confirmacoes", []);
+    let recados = lerStorage("beatriz_lucas_recados", []);
+
+    let painelAutenticado = false;
+    let db = null;
+    let firestoreApi = null;
+    let toastTimer = null;
+
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = mensagem;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+      }, 3400);
+    }
+
+    function abrirModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function fecharModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // BANCO ONLINE (FIREBASE FIRESTORE COM FALLBACK LOCAL)
+    // =========================================================================
+    async function inicializarBanco() {
+      if (!EVENTO.firebase) return;
+      try {
+        const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+        const [appMod, fsMod] = await Promise.all([
+          import(base + "firebase-app.js"),
+          import(base + "firebase-firestore.js")
+        ]);
+        firestoreApi = fsMod;
+        db = firestoreApi.getFirestore(appMod.initializeApp(EVENTO.firebase));
+        document.getElementById("aviso-sync-admin")?.classList.add("hidden");
+
+        firestoreApi.onSnapshot(
+          firestoreApi.query(firestoreApi.collection(db, "rsvps"), firestoreApi.orderBy("em", "asc")),
+          snap => {
+            confirmacoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderizarTabelaPresencas();
+          },
+          err => console.error("Erro ao sincronizar rsvps:", err)
+        );
+
+        firestoreApi.onSnapshot(
+          firestoreApi.query(firestoreApi.collection(db, "contribuicoes"), firestoreApi.orderBy("em", "asc")),
+          snap => {
+            contribuicoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderizarTabelaPix();
+          },
+          err => console.error("Erro ao sincronizar contribuicoes:", err)
+        );
+
+        firestoreApi.onSnapshot(
+          firestoreApi.query(firestoreApi.collection(db, "recados"), firestoreApi.orderBy("em", "asc")),
+          snap => {
+            recados = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderizarRecados();
+            renderizarTabelaRecados();
+          },
+          err => console.error("Erro ao sincronizar recados:", err)
+        );
+      } catch (err) {
+        console.error("Falha ao inicializar Firebase:", err);
+      }
+    }
+
+    async function salvarDocumento(colecao, dados) {
+      if (db && firestoreApi) {
+        const docRef = await firestoreApi.addDoc(firestoreApi.collection(db, colecao), dados);
+        return docRef.id;
+      }
+      const idLocal = String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6);
+      const registro = { id: idLocal, ...dados };
+      if (colecao === "rsvps") {
+        confirmacoes.push(registro);
+        localStorage.setItem("beatriz_lucas_confirmacoes", JSON.stringify(confirmacoes));
+        renderizarTabelaPresencas();
+      } else if (colecao === "contribuicoes") {
+        contribuicoes.push(registro);
+        localStorage.setItem("beatriz_lucas_contribuicoes", JSON.stringify(contribuicoes));
+        renderizarTabelaPix();
+      } else if (colecao === "recados") {
+        recados.push(registro);
+        localStorage.setItem("beatriz_lucas_recados", JSON.stringify(recados));
+        renderizarRecados();
+        renderizarTabelaRecados();
+      }
+      return idLocal;
+    }
+
+    // =========================================================================
+    // PIX: PAYLOAD EMVCo (COPIA E COLA) & QR CODE DINÂMICO
+    // =========================================================================
+    function formatarCampoPix(id, valor) {
+      const str = String(valor);
+      return id + String(str.length).padStart(2, "0") + str;
+    }
+
+    function calcularCrc16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function gerarPayloadPix(valorNumerico) {
+      const normalizar = txt => txt.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+      const cpfLimpo = EVENTO.chavePix.replace(/\D/g, "");
+      const valor = parseFloat(valorNumerico);
+
+      const merchantAccount = formatarCampoPix("00", "br.gov.bcb.pix") + formatarCampoPix("01", cpfLimpo);
+      const campoValor = valor > 0 ? formatarCampoPix("54", valor.toFixed(2)) : "";
+
+      const semCrc =
+        formatarCampoPix("00", "01") +
+        formatarCampoPix("26", merchantAccount) +
+        formatarCampoPix("52", "0000") +
+        formatarCampoPix("53", "986") +
+        campoValor +
+        formatarCampoPix("58", "BR") +
+        formatarCampoPix("59", normalizar(EVENTO.nomeRecebedorPix).slice(0, 25)) +
+        formatarCampoPix("60", normalizar(EVENTO.cidadeRecebedorPix).slice(0, 15)) +
+        formatarCampoPix("62", formatarCampoPix("05", "***")) +
+        "6304";
+
+      return semCrc + calcularCrc16(semCrc);
+    }
+
+    function copiarTexto(texto, mensagemSucesso) {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        mostrarToast(mensagemSucesso);
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(() => mostrarToast(mensagemSucesso));
+        } else {
+          mostrarToast("Copie manualmente: " + texto);
+        }
+      } finally {
+        area.remove();
+      }
+    }
+
+    function copiarPix() {
+      copiarTexto(EVENTO.chavePix, "Chave Pix (CPF) copiada! Muito obrigado 💚");
+    }
+
+    function copiarCodigoPixModal() {
+      const valorInput = document.getElementById("input-valor-pix")?.value || 0;
+      const codigo = gerarPayloadPix(valorInput);
+      copiarTexto(codigo, "Código Pix Copia e Cola copiado! 💚");
+    }
+
+    function atualizarQrModal() {
+      const box = document.getElementById("box-qr-pix");
+      if (!box) return;
+      const valorInput = document.getElementById("input-valor-pix")?.value || 0;
+      const payload = gerarPayloadPix(valorInput);
+      box.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, {
+          text: payload,
+          width: 170,
+          height: 170,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DAS COTAS PIX E MODAL DE CONTRIBUIÇÃO
+    // =========================================================================
+    function renderizarCotasPix() {
+      const grid = document.getElementById("grid-presentes");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      OPCOES_PIX.forEach(item => {
+        const valorFmt = item.valorSugerido
+          ? `Sugestão: R$ ${Number(item.valorSugerido).toFixed(2).replace(".", ",")}`
+          : "Valor livre";
+
+        const card = document.createElement("div");
+        card.className = "bg-white border border-bordaSuave rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:-translate-y-0.5 transition-all";
+        card.innerHTML = `
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-oliva mb-2">
+              Cota Pix • Valor Alterável
+            </span>
+            <h3 class="font-serif text-lg font-semibold text-textoPrincipal mb-2 leading-snug">
+              ${escaparTexto(item.nome)}
+            </h3>
+            <p class="text-xs sm:text-sm text-textoSecundario mb-5 leading-relaxed">
+              ${escaparTexto(item.descricao)}
+            </p>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-xs pt-3.5 border-t border-dashed border-bordaSuave mb-4">
+              <span class="font-semibold text-textoPrincipal">${valorFmt}</span>
+              <span class="text-oliva font-semibold">Opcional</span>
+            </div>
+            <button type="button" onclick="abrirModalContribuicao(${item.id})"
+              class="w-full py-3 px-4 rounded-xl bg-oliva hover:bg-olivaHover text-white text-xs sm:text-sm font-semibold transition-colors">
+              Contribuir via Pix
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function abrirModalContribuicao(idCota) {
+      const cota = idCota ? OPCOES_PIX.find(c => c.id === idCota) : null;
+      const titulo = document.getElementById("modal-titulo");
+      const inputValor = document.getElementById("input-valor-pix");
+      const inputNome = document.getElementById("input-nome-reserva");
+      const btnConfirmar = document.getElementById("modal-btn-confirmar");
+
+      titulo.textContent = cota ? cota.nome : "Contribuição Livre via Pix";
+      inputValor.value = cota && cota.valorSugerido ? cota.valorSugerido : "";
+      inputNome.value = "";
+
+      atualizarQrModal();
+      abrirModal("modal-reserva");
+
+      btnConfirmar.onclick = async () => {
+        const nome = inputNome.value.trim();
+        if (!nome) {
+          mostrarToast("Por favor, digite seu nome para agradecermos.");
+          inputNome.focus();
+          return;
+        }
+        const valorNum = parseFloat(inputValor.value);
+        btnConfirmar.disabled = true;
+        try {
+          await salvarDocumento("contribuicoes", {
+            nome,
+            cota: cota ? cota.nome : "Contribuição Livre via Pix",
+            valor: valorNum > 0 ? valorNum : null,
+            em: Date.now(),
+            data: new Date().toISOString()
+          });
+          fecharModal("modal-reserva");
+          mostrarToast(`Obrigado, ${nome}! Seu aviso de Pix foi registrado 💚`);
+        } catch (err) {
+          console.error(err);
+          mostrarToast("Erro ao registrar aviso. Tente novamente.");
+        } finally {
+          btnConfirmar.disabled = false;
+        }
+      };
+    }
+
+    // =========================================================================
+    // AUTENTICAÇÃO E NAVEGAÇÃO DO PAINEL DOS ANFITRIÕES
+    // =========================================================================
+    function abrirSubpaginaAnfitrioes() {
+      if (painelAutenticado) {
+        alternarSubpagina("presencas");
+        return;
+      }
+      const inputSenha = document.getElementById("input-senha-admin");
+      if (inputSenha) inputSenha.value = "";
+      abrirModal("modal-senha-admin");
+      setTimeout(() => inputSenha?.focus(), 60);
+    }
+
+    function verificarSenhaAdmin() {
+      const inputSenha = document.getElementById("input-senha-admin");
+      const senha = inputSenha ? inputSenha.value : "";
+      if (senha === SENHA_ADMIN) {
+        painelAutenticado = true;
+        fecharModal("modal-senha-admin");
+        renderizarRecados();
+        alternarSubpagina("presencas");
+      } else {
+        mostrarToast("Senha incorreta.");
+      }
+    }
+
+    function alternarSubpagina(destino) {
+      const visaoConvite = document.getElementById("visao-convite");
+      const subPresencas = document.getElementById("subpagina-presencas");
+      const navPrincipal = document.getElementById("nav-principal");
+      const btnVer = document.getElementById("btn-ver-presencas");
+      const btnVoltar = document.getElementById("btn-voltar-convite");
+
+      if (destino === "presencas") {
+        if (!painelAutenticado) {
+          abrirSubpaginaAnfitrioes();
+          return;
+        }
+        visaoConvite.classList.add("hidden");
+        subPresencas.classList.remove("hidden");
+        if (navPrincipal) {
+          navPrincipal.classList.add("hidden");
+          navPrincipal.classList.remove("md:flex");
+        }
+        btnVer.classList.add("hidden");
+        btnVoltar.classList.remove("hidden");
+        history.replaceState(null, "", "#presencas");
+        renderizarTabelaPresencas();
+        renderizarTabelaPix();
+        renderizarTabelaRecados();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        subPresencas.classList.add("hidden");
+        visaoConvite.classList.remove("hidden");
+        if (navPrincipal) {
+          navPrincipal.classList.add("md:flex");
+        }
+        btnVoltar.classList.add("hidden");
+        btnVer.classList.remove("hidden");
+        renderizarRecados();
+        if (window.location.hash === "#presencas") {
+          history.replaceState(null, "", "#inicio");
+        }
+      }
+    }
+
+    function alternarAbaAdmin(aba) {
+      const isPresencas = aba === "presencas";
+      const isPix = aba === "pix";
+      const isRecados = aba === "recados";
+
+      document.getElementById("conteudo-aba-presencas").classList.toggle("hidden", !isPresencas);
+      document.getElementById("conteudo-aba-pix").classList.toggle("hidden", !isPix);
+      document.getElementById("conteudo-aba-recados").classList.toggle("hidden", !isRecados);
+
+      const classeAtiva = "bg-oliva text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors";
+      const classeInativa = "bg-white text-textoSecundario hover:text-oliva border border-bordaSuave text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-colors";
+
+      document.getElementById("tab-btn-presencas").className = isPresencas ? classeAtiva : classeInativa;
+      document.getElementById("tab-btn-pix").className = isPix ? classeAtiva : classeInativa;
+      document.getElementById("tab-btn-recados").className = isRecados ? classeAtiva : classeInativa;
+
+      const btnCsv = document.getElementById("btn-exportar-csv");
+      if (isPresencas) {
+        btnCsv.classList.remove("hidden");
+        btnCsv.onclick = exportarPresencasCSV;
+        renderizarTabelaPresencas();
+      } else if (isPix) {
+        btnCsv.classList.remove("hidden");
+        btnCsv.onclick = exportarPixCSV;
+        renderizarTabelaPix();
+      } else {
+        btnCsv.classList.add("hidden");
+        renderizarTabelaRecados();
+      }
+    }
+
+    // =========================================================================
+    // TABELA DE PRESENÇAS & EXCLUSÃO VINCULADA AO RECADO
+    // =========================================================================
+    function renderizarTabelaPresencas() {
+      const termo = (document.getElementById("filtro-presenca-nome")?.value || "").trim().toLowerCase();
+
+      const totalConfirmacoes = confirmacoes.length;
+      const totalPessoas = confirmacoes.reduce((acc, c) => acc + 1 + (Number(c.acompanhantes) || 0), 0);
+      const totalRestricoes = confirmacoes.filter(c =>
+        c.restricoes && c.restricoes.trim() !== "" && c.restricoes.trim().toLowerCase() !== "nenhuma"
+      ).length;
+
+      const elPessoas = document.getElementById("resumo-total-pessoas");
+      const elConf = document.getElementById("resumo-total-confirmacoes");
+      const elRest = document.getElementById("resumo-total-restricoes");
+      if (elPessoas) elPessoas.textContent = totalPessoas;
+      if (elConf) elConf.textContent = totalConfirmacoes;
+      if (elRest) elRest.textContent = totalRestricoes;
+
+      const filtrados = termo
+        ? confirmacoes.filter(c =>
+            (c.nome || "").toLowerCase().includes(termo) ||
+            (c.restricoes || "").toLowerCase().includes(termo)
+          )
+        : confirmacoes;
+
+      const tbody = document.getElementById("corpo-tabela-presencas");
+      if (!tbody) return;
+
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-textoSecundario">Nenhuma confirmação encontrada ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.slice().reverse().map(c => {
+        const acomp = Number(c.acompanhantes) || 0;
+        const totalGrupo = 1 + acomp;
+        const dataFmt = c.data ? new Date(c.data).toLocaleDateString("pt-BR") : "-";
+        const restricaoHtml = c.restricoes && c.restricoes.trim()
+          ? escaparTexto(c.restricoes)
+          : `<span class="text-textoSecundario/60">Nenhuma</span>`;
+
+        return `
+          <tr class="hover:bg-fundo/70 transition-colors">
+            <td class="py-3.5 px-3 font-semibold text-textoPrincipal">${escaparTexto(c.nome)}</td>
+            <td class="py-3.5 px-3 text-textoSecundario">${acomp === 0 ? "Sozinho(a)" : `+ ${acomp}`}</td>
+            <td class="py-3.5 px-3">
+              <span class="inline-block bg-olivaClaro text-olivaEscuro text-xs font-bold px-2.5 py-0.5 rounded-full">
+                ${totalGrupo} ${totalGrupo === 1 ? "pessoa" : "pessoas"}
+              </span>
+            </td>
+            <td class="py-3.5 px-3 text-xs">${restricaoHtml}</td>
+            <td class="py-3.5 px-3 text-xs text-textoSecundario">${dataFmt}</td>
+            <td class="py-3.5 px-3 text-right">
+              <button type="button" onclick="removerConfirmacao('${escaparTexto(c.id)}')" class="text-xs text-red-700 hover:underline font-semibold">
+                Remover
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function removerConfirmacao(id) {
+      const convidado = confirmacoes.find(c => String(c.id) === String(id));
+      try {
+        if (db && firestoreApi) {
+          if (convidado?.recadoId) {
+            await firestoreApi.deleteDoc(firestoreApi.doc(db, "recados", String(convidado.recadoId)));
+          }
+          await firestoreApi.deleteDoc(firestoreApi.doc(db, "rsvps", String(id)));
+        } else {
+          if (convidado?.recadoId) {
+            recados = recados.filter(r => String(r.id) !== String(convidado.recadoId));
+            localStorage.setItem("beatriz_lucas_recados", JSON.stringify(recados));
+            renderizarRecados();
+            renderizarTabelaRecados();
+          }
+          confirmacoes = confirmacoes.filter(c => String(c.id) !== String(id));
+          localStorage.setItem("beatriz_lucas_confirmacoes", JSON.stringify(confirmacoes));
+          renderizarTabelaPresencas();
+        }
+        mostrarToast("Convidado e recado removido(s).");
+      } catch (err) {
+        console.error("Erro ao remover confirmação:", err);
+        mostrarToast("Erro ao remover registro. Verifique as regras do Firebase.");
+      }
+    }
+
+    // =========================================================================
+    // TABELA DE CONTRIBUIÇÕES PIX
+    // =========================================================================
+    function renderizarTabelaPix() {
+      const termo = (document.getElementById("filtro-pix-nome")?.value || "").trim().toLowerCase();
+
+      const somaValor = contribuicoes.reduce((acc, item) => acc + (Number(item.valor) || 0), 0);
+      const qtdLivres = contribuicoes.filter(item => !item.valor || Number(item.valor) <= 0).length;
+
+      const elValor = document.getElementById("resumo-pix-valor");
+      const elQtd = document.getElementById("resumo-pix-qtd");
+      const elLivres = document.getElementById("resumo-pix-livres");
+      if (elValor) elValor.textContent = somaValor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      if (elQtd) elQtd.textContent = contribuicoes.length;
+      if (elLivres) elLivres.textContent = qtdLivres;
+
+      const filtrados = termo
+        ? contribuicoes.filter(item =>
+            (item.nome || "").toLowerCase().includes(termo) ||
+            (item.cota || "").toLowerCase().includes(termo)
+          )
+        : contribuicoes;
+
+      const tbody = document.getElementById("corpo-tabela-pix");
+      if (!tbody) return;
+
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-textoSecundario">Nenhum aviso de Pix registrado ainda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.slice().reverse().map(item => {
+        const valorFmt = item.valor
+          ? Number(item.valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+          : "Valor livre (no banco)";
+        const dataFmt = item.data ? new Date(item.data).toLocaleDateString("pt-BR") : "-";
+
+        return `
+          <tr class="hover:bg-fundo/70 transition-colors">
+            <td class="py-3.5 px-3 font-semibold text-textoPrincipal">${escaparTexto(item.nome)}</td>
+            <td class="py-3.5 px-3 text-xs text-textoSecundario">${escaparTexto(item.cota || "Contribuição Livre")}</td>
+            <td class="py-3.5 px-3 font-semibold text-oliva">${valorFmt}</td>
+            <td class="py-3.5 px-3 text-xs text-textoSecundario">${dataFmt}</td>
+            <td class="py-3.5 px-3 text-right">
+              <button type="button" onclick="removerContribuicao('${escaparTexto(item.id)}')" class="text-xs text-red-700 hover:underline font-semibold">
+                Remover
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function removerContribuicao(id) {
+      try {
+        if (db && firestoreApi) {
+          await firestoreApi.deleteDoc(firestoreApi.doc(db, "contribuicoes", String(id)));
+        } else {
+          contribuicoes = contribuicoes.filter(c => String(c.id) !== String(id));
+          localStorage.setItem("beatriz_lucas_contribuicoes", JSON.stringify(contribuicoes));
+          renderizarTabelaPix();
+        }
+        mostrarToast("Registro de Pix removido.");
+      } catch (err) {
+        console.error("Erro ao remover contribuição:", err);
+        mostrarToast("Erro ao remover registro.");
+      }
+    }
+
+    // =========================================================================
+    // GERENCIAMENTO E LIMPEZA DE RECADOS
+    // =========================================================================
+    function renderizarTabelaRecados() {
+      const termo = (document.getElementById("filtro-recados-texto")?.value || "").trim().toLowerCase();
+      const elQtd = document.getElementById("resumo-recados-qtd");
+      if (elQtd) elQtd.textContent = recados.length;
+
+      const filtrados = termo
+        ? recados.filter(r =>
+            (r.autor || "").toLowerCase().includes(termo) ||
+            (r.texto || "").toLowerCase().includes(termo)
+          )
+        : recados;
+
+      const tbody = document.getElementById("corpo-tabela-recados");
+      if (!tbody) return;
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs text-textoSecundario">Nenhum recado no mural no momento.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.slice().reverse().map(r => {
+        const dataFmt = r.data ? new Date(r.data).toLocaleDateString("pt-BR") : "-";
+        return `
+          <tr class="hover:bg-fundo/70 transition-colors">
+            <td class="py-3.5 px-3 font-semibold text-textoPrincipal whitespace-nowrap">${escaparTexto(r.autor)}</td>
+            <td class="py-3.5 px-3 text-xs sm:text-sm text-textoSecundario">${escaparTexto(r.texto)}</td>
+            <td class="py-3.5 px-3 text-xs text-textoSecundario whitespace-nowrap">${dataFmt}</td>
+            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+              <button type="button" onclick="removerRecado('${escaparTexto(r.id)}')" class="text-xs text-red-700 hover:underline font-semibold">
+                Remover
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function removerRecado(id) {
+      try {
+        if (db && firestoreApi) {
+          await firestoreApi.deleteDoc(firestoreApi.doc(db, "recados", String(id)));
+        } else {
+          recados = recados.filter(r => String(r.id) !== String(id));
+          localStorage.setItem("beatriz_lucas_recados", JSON.stringify(recados));
+          renderizarRecados();
+          renderizarTabelaRecados();
+        }
+        mostrarToast("Recado apagado com sucesso! 🗑️");
+      } catch (err) {
+        console.error("Erro ao apagar recado:", err);
+        mostrarToast("Erro ao apagar. Verifique se 'delete' está permitido em 'recados' no Firebase.");
+      }
+    }
+
+    let aguardandoConfirmacaoLimpar = false;
+    let timerLimparRecados = null;
+
+    function confirmarLimparTodosRecados() {
+      const btn = document.getElementById("btn-limpar-todos-recados");
+      if (!btn) return;
+
+      if (!recados.length) {
+        mostrarToast("O mural já está vazio!");
+        return;
+      }
+
+      if (!aguardandoConfirmacaoLimpar) {
+        aguardandoConfirmacaoLimpar = true;
+        btn.textContent = "⚠️ Clique novamente para confirmar limpeza";
+        btn.className = "self-start bg-red-600 text-white border border-red-700 text-xs font-semibold px-4 py-2 rounded-xl transition-colors";
+        clearTimeout(timerLimparRecados);
+        timerLimparRecados = setTimeout(() => {
+          aguardandoConfirmacaoLimpar = false;
+          btn.textContent = "🗑️ Limpar Todos os Recados";
+          btn.className = "self-start bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-semibold px-4 py-2 rounded-xl transition-colors";
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(timerLimparRecados);
+      aguardandoConfirmacaoLimpar = false;
+      btn.textContent = "Limpando...";
+      btn.disabled = true;
+
+      limparTodosRecados().finally(() => {
+        btn.disabled = false;
+        btn.textContent = "🗑️ Limpar Todos os Recados";
+        btn.className = "self-start bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-semibold px-4 py-2 rounded-xl transition-colors";
+      });
+    }
+
+    async function limparTodosRecados() {
+      try {
+        if (db && firestoreApi) {
+          const promessas = recados.map(r => firestoreApi.deleteDoc(firestoreApi.doc(db, "recados", String(r.id))));
+          await Promise.all(promessas);
+        } else {
+          recados = [];
+          localStorage.setItem("beatriz_lucas_recados", JSON.stringify([]));
+          renderizarRecados();
+          renderizarTabelaRecados();
+        }
+        mostrarToast("Teste concluído: todos os recados foram limpos! ✨");
+      } catch (err) {
+        console.error("Erro ao limpar recados:", err);
+        mostrarToast("Não foi possível limpar no Firebase. Libere 'delete' na coleção 'recados'.");
+      }
+    }
+
+    // =========================================================================
+    // EXPORTAÇÃO DE PLANILHAS (.CSV)
+    // =========================================================================
+    function baixarArquivoCSV(nomeArquivo, linhas) {
+      const csv = "\uFEFF" + linhas.map(l => l.join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = nomeArquivo;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportarPresencasCSV() {
+      if (!confirmacoes.length) {
+        mostrarToast("Nenhuma confirmação para exportar.");
+        return;
+      }
+      const linhas = [["Convidado", "Acompanhantes", "Total de Pessoas", "Restricoes Alimentares", "Data"]];
+      confirmacoes.forEach(c => {
+        const acomp = Number(c.acompanhantes) || 0;
+        const dataFmt = c.data ? new Date(c.data).toLocaleDateString("pt-BR") : "";
+        linhas.push([
+          `"${(c.nome || "").replace(/"/g, '""')}"`,
+          acomp,
+          1 + acomp,
+          `"${(c.restricoes || "Nenhuma").replace(/"/g, '""')}"`,
+          dataFmt
+        ]);
+      });
+      baixarArquivoCSV("lista-presenca-beatriz-e-lucas.csv", linhas);
+    }
+
+    function exportarPixCSV() {
+      if (!contribuicoes.length) {
+        mostrarToast("Nenhuma contribuição Pix para exportar.");
+        return;
+      }
+      const linhas = [["Quem enviou", "Cota / Presente", "Valor Informado", "Data"]];
+      contribuicoes.forEach(item => {
+        const valorFmt = item.valor ? Number(item.valor).toFixed(2).replace(".", ",") : "Livre";
+        const dataFmt = item.data ? new Date(item.data).toLocaleDateString("pt-BR") : "";
+        linhas.push([
+          `"${(item.nome || "").replace(/"/g, '""')}"`,
+          `"${(item.cota || "Contribuição Livre").replace(/"/g, '""')}"`,
+          valorFmt,
+          dataFmt
+        ]);
+      });
+      baixarArquivoCSV("contribuicoes-pix-beatriz-e-lucas.csv", linhas);
+    }
+
+    // =========================================================================
+    // MURAL DE RECADOS, FORMULÁRIOS E INICIALIZAÇÃO
+    // =========================================================================
+    function renderizarRecados() {
+      const lista = document.getElementById("lista-recados");
+      if (!lista) return;
+      if (!recados.length) {
+        lista.innerHTML = `<p class="text-center text-xs text-textoSecundario">Seja a primeira pessoa a deixar um recadinho 💌</p>`;
+        return;
+      }
+      lista.innerHTML = recados.slice().reverse().map(r => `
+        <div class="bg-white border border-bordaSuave rounded-xl p-4 shadow-sm flex items-start justify-between gap-3">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-oliva">${escaparTexto(r.autor)}</div>
+            <p class="text-xs sm:text-sm text-textoSecundario mt-1 leading-relaxed">${escaparTexto(r.texto)}</p>
+          </div>
+          ${painelAutenticado ? `
+            <button type="button" onclick="removerRecado('${escaparTexto(r.id)}')" class="text-[11px] text-red-700 hover:underline font-semibold shrink-0">
+              Apagar
+            </button>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function vincularEventosFormularios() {
+      const formRsvp = document.getElementById("form-rsvp");
+      if (!formRsvp) return;
+
+      formRsvp.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const nome = document.getElementById("nome-convidado").value.trim();
+        const acompanhantes = Number(document.getElementById("acompanhantes").value) || 0;
+        const restricoes = document.getElementById("restricoes").value.trim();
+        const recado = document.getElementById("recado-convidado").value.trim();
+
+        if (!nome) return;
+
+        const btnSubmit = document.getElementById("btn-submit-rsvp");
+        if (btnSubmit) {
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "Confirmando...";
+        }
+
+        try {
+          const agora = Date.now();
+          const dataIso = new Date(agora).toISOString();
+          let recadoId = null;
+
+          if (recado) {
+            recadoId = await salvarDocumento("recados", {
+              autor: nome,
+              texto: recado,
+              em: agora,
+              data: dataIso
+            });
+          }
+
+          await salvarDocumento("rsvps", {
+            nome,
+            acompanhantes,
+            restricoes,
+            recadoId,
+            em: agora,
+            data: dataIso
+          });
+
+          mostrarToast(`Presença de ${nome} confirmada! Esperamos você no dia 12/12 🏡`);
+          formRsvp.reset();
+        } catch (err) {
+          console.error("Erro ao confirmar presença:", err);
+          mostrarToast("Não foi possível confirmar agora. Tente novamente.");
+        } finally {
+          if (btnSubmit) {
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = "Confirmar Presença";
+          }
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const chaveEl = document.getElementById("chave-pix");
+      if (chaveEl) chaveEl.textContent = EVENTO.chavePix;
+
+      renderizarCotasPix();
+      renderizarRecados();
+      vincularEventosFormularios();
+      inicializarBanco();
+    });
+  </script>
+</body>
+</html>
